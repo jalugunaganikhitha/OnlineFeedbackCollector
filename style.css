@@ -1,0 +1,18 @@
+body {
+    font-family: Arial;
+    margin: 40px;
+}
+
+nav a {
+    text-decoration: none;
+    font-weight: bold;
+}
+
+table {
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 8px;
+}

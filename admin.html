@@ -1,0 +1,76 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>Admin Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Total Feedback</h5>
+            <h3>{{ total }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Average Rating</h5>
+            <h3>{{ avg }}</h3>
+        </div>
+    </div>
+</div>
+
+<br>
+
+<canvas id="ratingChart"></canvas>
+
+<br>
+
+<a href="/export-csv" class="btn btn-info">Download CSV</a>
+
+<hr>
+
+<table class="table table-bordered">
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Rating</th>
+<th>Comments</th>
+<th>Date</th>
+</tr>
+
+{% for row in data %}
+<tr>
+<td>{{ row[0] }}</td>
+<td>{{ row[1] }}</td>
+<td>{{ row[2] }}</td>
+<td>{{ row[3] }}</td>
+<td>{{ row[4] }}</td>
+<td>{{ row[5] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+var ratings = [
+{% for row in data %}
+{{ row[3] }},
+{% endfor %}
+];
+
+new Chart(document.getElementById("ratingChart"), {
+    type: 'bar',
+    data: {
+        labels: ratings,
+        datasets: [{
+            label: 'Ratings Distribution',
+            data: ratings
+        }]
+    }
+});
+</script>
+
+{% endblock %}
